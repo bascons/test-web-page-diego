@@ -16,7 +16,7 @@ window.SITE = {
   whatsappNumber: "13123583889",
   zellePhone: "312-358-3889",
 
-  // Contact form messages are delivered here (through FormSubmit.co)
+  // The contact form opens the visitor's email app addressed to this email
   contactEmail: "sergiobascon@gmail.com",
 
   // Delivery fee (set to 0 to make delivery free)
