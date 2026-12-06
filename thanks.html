@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>¡Gracias! — Salteñas Bolivianas</title>
+  <title data-i18n="thanks.title">Thank you! — Salteñas Bolivianas</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#c8102e">
   <link rel="icon" href="assets/saltena.svg" type="image/svg+xml">
@@ -14,14 +14,22 @@
   <div class="flag-stripe" aria-hidden="true"></div>
   <main class="page-hero" style="min-height:100vh;display:grid;place-items:center">
     <div class="container">
+      <div class="lang-switch" role="group" aria-label="Language" style="width:max-content;margin:0 auto 1.5rem">
+        <button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English"><img src="assets/flag-us.svg" alt="" width="24" height="16"><span>EN</span></button>
+        <button type="button" data-lang="es" aria-pressed="false" aria-label="Español" title="Español"><img src="assets/flag-bo.svg" alt="" width="24" height="16"><span>ES</span></button>
+      </div>
       <img src="assets/saltena.svg" alt="" width="200" height="150" style="margin:0 auto 1rem">
       <h1>¡Gracias!</h1>
-      <p>Your message was sent. We'll get back to you soon.</p>
+      <p data-i18n="thanks.p">Your message was sent. We'll get back to you soon.</p>
       <div class="hero-actions" style="justify-content:center">
-        <a class="btn btn-primary" href="index.html">Back to the menu</a>
-        <a class="btn btn-outline" href="order.html#builder">Start an order</a>
+        <a class="btn btn-primary" href="index.html" data-i18n="thanks.b1">Back to the menu</a>
+        <a class="btn btn-outline" href="order.html#builder" data-i18n="thanks.b2">Start an order</a>
       </div>
     </div>
   </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

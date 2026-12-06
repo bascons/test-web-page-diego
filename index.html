@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Salteñas Bolivianas — Fresh, Juicy, Homemade</title>
-  <meta name="description" content="Authentic homemade Bolivian salteñas: carne, pollo, picante and vegetariana. Order by the dozen, pay easily with Zelle.">
+  <title data-i18n="home.title">Salteñas Bolivianas — Fresh, Juicy, Homemade</title>
+  <meta name="description" content="Authentic homemade Bolivian salteñas: carne, pollo, picante and vegetariana. Order by the dozen, pay easily with Zelle." data-i18n-attr="content:home.desc">
   <meta property="og:title" content="Salteñas Bolivianas — Fresh, Juicy, Homemade">
-  <meta property="og:description" content="Authentic Bolivian salteñas baked fresh. Order a dozen today!">
+  <meta property="og:description" content="Authentic Bolivian salteñas baked fresh. Order a dozen today! · Auténticas salteñas bolivianas recién horneadas.">
   <meta property="og:image" content="assets/saltena.svg">
   <meta name="theme-color" content="#c8102e">
   <link rel="icon" href="assets/saltena.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <div class="flag-stripe" aria-hidden="true"></div>
   <div class="promo-bar" data-promo>🎉 Weekend special: order a Docena before Friday and get 1 salteña FREE!</div>
 
@@ -26,12 +26,18 @@
         <img src="assets/saltena.svg" alt="" width="46" height="35">
         <span>Salteñas Bolivianas<small>Hechas en casa</small></span>
       </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
       <ul class="nav-links" id="nav-links">
-        <li><a href="index.html" aria-current="page">🥟 Menu &amp; Offers</a></li>
-        <li><a href="order.html">🛒 How to Order</a></li>
-        <li><a href="contact.html">💬 Contact</a></li>
+        <li><a href="index.html" aria-current="page" data-i18n="nav.menu">🥟 Menu &amp; Offers</a></li>
+        <li><a href="order.html" data-i18n="nav.order">🛒 How to Order</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">💬 Contact</a></li>
       </ul>
+      <div class="nav-tools">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English"><img src="assets/flag-us.svg" alt="" width="24" height="16"><span>EN</span></button>
+          <button type="button" data-lang="es" aria-pressed="false" aria-label="Español" title="Español"><img src="assets/flag-bo.svg" alt="" width="24" height="16"><span>ES</span></button>
+        </div>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" data-i18n-attr="aria-label:nav.open"><span></span></button>
+      </div>
     </nav>
   </header>
 
@@ -40,17 +46,17 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">🇧🇴 Authentic Bolivian recipe</span>
-          <h1>Golden, juicy &amp; <span>baked fresh</span> salteñas</h1>
-          <p class="lead">A sweet, braided crust wrapped around a rich, saucy filling — just like the ones from the streets of La Paz and Cochabamba. Made by hand, baked to order.</p>
+          <span class="eyebrow" data-i18n="home.eyebrow">🇧🇴 Authentic Bolivian recipe</span>
+          <h1 data-i18n="home.h1">Golden, juicy &amp; <span>baked fresh</span> salteñas</h1>
+          <p class="lead" data-i18n="home.lead">A sweet, braided crust wrapped around a rich, saucy filling — just like the ones from the streets of La Paz and Cochabamba. Made by hand, baked to order.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="order.html#builder">Order now →</a>
-            <a class="btn btn-outline" href="#offers">See offers</a>
+            <a class="btn btn-primary" href="order.html#builder" data-i18n="home.cta1">Order now →</a>
+            <a class="btn btn-outline" href="#offers" data-i18n="home.cta2">See offers</a>
           </div>
           <ul class="hero-badges">
-            <li><b>🔥</b> Baked to order</li>
-            <li><b>🥩</b> 4 flavors</li>
-            <li><b>💜</b> Pay with Zelle</li>
+            <li data-i18n="home.b1"><b>🔥</b> Baked to order</li>
+            <li data-i18n="home.b2"><b>🥩</b> 4 flavors</li>
+            <li data-i18n="home.b3"><b>💜</b> Pay with Zelle</li>
           </ul>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -58,7 +64,7 @@
           <img class="s s2" src="assets/saltena.svg" alt="">
           <img class="s s1" src="assets/saltena.svg" alt="">
           <img class="s s3" src="assets/saltena.svg" alt="">
-          <div class="sticker"><small>DOCENA</small><b>$45</b><small>save $9</small></div>
+          <div class="sticker"><small>DOCENA</small><b>$45</b><small data-i18n="home.sticker">save $9</small></div>
         </div>
       </div>
     </section>
@@ -68,8 +74,8 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Nuestro menú</span>
-          <h2>Pick your favorite flavor</h2>
-          <p>Every salteña is filled with a slow-cooked, juicy <em>jigote</em> and sealed with our hand-braided <em>repulgue</em>. Mix and match any flavors in your order.</p>
+          <h2 data-i18n="flavors.h2">Pick your favorite flavor</h2>
+          <p data-i18n="flavors.p">Every salteña is filled with a slow-cooked, juicy <em>jigote</em> and sealed with our hand-braided <em>repulgue</em>. Mix and match any flavors in your order.</p>
         </div>
         <div class="grid grid-4" id="flavor-grid">
           <!-- Filled from js/config.js -->
@@ -82,8 +88,8 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Ofertas</span>
-          <h2>The more you order, the more you save</h2>
-          <p>Mix any flavors inside a pack. Our order builder automatically applies the best price for you.</p>
+          <h2 data-i18n="offers.h2">The more you order, the more you save</h2>
+          <p data-i18n="offers.p">Mix any flavors inside a pack. Our order builder automatically applies the best price for you.</p>
         </div>
         <div class="grid grid-4" id="offer-grid">
           <!-- Filled from js/config.js -->
@@ -96,28 +102,28 @@
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">¿Por qué nosotros?</span>
-          <h2>Made the way abuela made them</h2>
+          <h2 data-i18n="why.h2">Made the way abuela made them</h2>
         </div>
         <div class="features">
           <div class="feature">
             <div class="icon">👩‍🍳</div>
-            <h3>Hand-made</h3>
-            <p>Each salteña is filled and braided by hand, one at a time.</p>
+            <h3 data-i18n="why.f1h">Hand-made</h3>
+            <p data-i18n="why.f1p">Each salteña is filled and braided by hand, one at a time.</p>
           </div>
           <div class="feature">
             <div class="icon">🌶️</div>
-            <h3>Real Bolivian ají</h3>
-            <p>We use ají amarillo, ají colorado and locoto for authentic flavor.</p>
+            <h3 data-i18n="why.f2h">Real Bolivian ají</h3>
+            <p data-i18n="why.f2p">We use ají amarillo, ají colorado and locoto for authentic flavor.</p>
           </div>
           <div class="feature">
             <div class="icon">⏰</div>
-            <h3>Baked to order</h3>
-            <p>Pre-order and pick them up warm, fresh out of the oven.</p>
+            <h3 data-i18n="why.f3h">Baked to order</h3>
+            <p data-i18n="why.f3p">Pre-order and pick them up warm, fresh out of the oven.</p>
           </div>
           <div class="feature">
             <div class="icon">🎉</div>
-            <h3>Party ready</h3>
-            <p>Fiesta packs for birthdays, offices, church and family events.</p>
+            <h3 data-i18n="why.f4h">Party ready</h3>
+            <p data-i18n="why.f4p">Fiesta packs for birthdays, offices, church and family events.</p>
           </div>
         </div>
       </div>
@@ -128,24 +134,24 @@
       <div class="container">
         <div class="grid grid-3" style="margin-bottom:3rem">
           <div class="card">
-            <h3>🥄 How to eat a salteña</h3>
-            <p style="color:var(--brown-soft);margin:0">Hold it upright, take a small bite from the top corner, and sip the juice before eating the rest. Pro tip: no plate needed if you do it right!</p>
+            <h3 data-i18n="tip1.h">🥄 How to eat a salteña</h3>
+            <p style="color:var(--brown-soft);margin:0" data-i18n="tip1.p">Hold it upright, take a small bite from the top corner, and sip the juice before eating the rest. Pro tip: no plate needed if you do it right!</p>
           </div>
           <div class="card">
-            <h3>❄️ Freezes great</h3>
-            <p style="color:var(--brown-soft);margin:0">Ask for them unbaked and frozen — bake at 400&nbsp;°F for 25 minutes whenever the craving hits.</p>
+            <h3 data-i18n="tip2.h">❄️ Freezes great</h3>
+            <p style="color:var(--brown-soft);margin:0" data-i18n="tip2.p">Ask for them unbaked and frozen — bake at 400&nbsp;°F for 25 minutes whenever the craving hits.</p>
           </div>
           <div class="card">
-            <h3>📦 Big orders</h3>
-            <p style="color:var(--brown-soft);margin:0">Need 50+ for an event? <a href="contact.html">Contact us</a> at least 3 days ahead and we'll make it happen.</p>
+            <h3 data-i18n="tip3.h">📦 Big orders</h3>
+            <p style="color:var(--brown-soft);margin:0" data-i18n="tip3.p">Need 50+ for an event? <a href="contact.html">Contact us</a> at least 3 days ahead and we'll make it happen.</p>
           </div>
         </div>
         <div class="cta-band">
           <div>
             <h2>¿Antojo de salteñas?</h2>
-            <p>Build your order in 1 minute and send it to us on WhatsApp.</p>
+            <p data-i18n="cta.p">Build your order in 1 minute and send it to us on WhatsApp.</p>
           </div>
-          <a class="btn btn-gold" href="order.html#builder">Start my order →</a>
+          <a class="btn btn-gold" href="order.html#builder" data-i18n="cta.btn">Start my order →</a>
         </div>
       </div>
     </section>
@@ -155,20 +161,20 @@
     <div class="container footer-grid">
       <div>
         <h4>Salteñas Bolivianas</h4>
-        <p>Authentic homemade Bolivian salteñas, baked fresh to order. ¡Buen provecho!</p>
+        <p data-i18n="footer.about">Authentic homemade Bolivian salteñas, baked fresh to order. ¡Buen provecho!</p>
       </div>
       <div>
-        <h4>Menu</h4>
+        <h4 data-i18n="footer.menu">Menu</h4>
         <ul>
-          <li><a href="index.html">Menu &amp; Offers</a></li>
-          <li><a href="order.html">How to Order &amp; Pay</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="index.html" data-i18n="footer.l1">Menu &amp; Offers</a></li>
+          <li><a href="order.html" data-i18n="footer.l2">How to Order &amp; Pay</a></li>
+          <li><a href="contact.html" data-i18n="footer.l3">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4>Get in touch</h4>
+        <h4 data-i18n="footer.touch">Get in touch</h4>
         <ul>
-          <li>📱 <a data-wa="Hola! I have a question about your salteñas 🥟" href="https://wa.me/13123583889">WhatsApp: <span data-phone>312-358-3889</span></a></li>
+          <li>📱 <a data-wa="wa.question" href="https://wa.me/13123583889">WhatsApp: <span data-phone>312-358-3889</span></a></li>
           <li>💜 Zelle: <span data-zelle>312-358-3889</span></li>
         </ul>
       </div>
@@ -177,6 +183,7 @@
   </footer>
 
   <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
