@@ -6,9 +6,7 @@ A static, 3-page website for selling Bolivian salteñas. No build step, no serve
 |------|------|--------------|
 | Menu & Offers | `index.html` | Marketing page: flavors and pack offers (single, media docena, docena, fiesta pack) |
 | How to Order | `order.html` | Order builder with automatic pack pricing → sends the order on WhatsApp → pay with Zelle to 312-358-3889 |
-| Contact | `contact.html` | Contact form emailed to the owner (via FormSubmit.co) + WhatsApp chat link |
-
-`thanks.html` is shown after the form is sent when JavaScript is off.
+| Contact | `contact.html` | Contact form that opens the visitor's email app with the message pre-filled + WhatsApp chat link |
 
 ## Change prices, flavors, phone or email
 
@@ -27,15 +25,13 @@ Visitors switch languages with the 🇺🇸 / 🇧🇴 flag buttons in the heade
 
 When you add a new sentence to a page, give it a `data-i18n="some.key"` attribute and add `"some.key": "Spanish text"` to `js/i18n.js`.
 
-## Contact form email (one-time activation)
+## How the contact form works
 
-GitHub Pages can't send email by itself, so the form uses the free service [FormSubmit.co](https://formsubmit.co).
+GitHub Pages can't send email by itself, so the form opens the **visitor's own email app** (Gmail, Outlook, Apple Mail…) with a new email to the contact address already filled in: the subject (topic + name) and a body with their message, name, email, phone and topic. The visitor just presses **Send**.
 
-1. After publishing, open the Contact page and send a test message.
-2. FormSubmit emails an **activation link** to the contact address. Click it once.
-3. From then on, every message is delivered to that inbox.
+There is nothing to set up. To change where emails go, edit `contactEmail` in `js/config.js` and the `mailto:` address in `contact.html`.
 
-Optional: after activating, FormSubmit gives you a random alias (like `https://formsubmit.co/el/abc123`). Put that alias in place of the email in `js/config.js` and `contact.html` to hide your address from spam bots.
+If a visitor has no email app set up, the page shows the email address to copy and a WhatsApp link instead.
 
 ## Publish on GitHub Pages
 

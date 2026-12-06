@@ -412,59 +412,48 @@
     langListeners.push(function () { drawRows(); render(); });
   }
 
-  /* ---------- contact page: form ---------- */
+  /* ---------- contact page: form → opens the visitor's email app ---------- */
   var form = $("#contact-form");
   if (form) {
-    // Plain HTML fallback works without JS; with JS we send in the background.
-    form.action = "https://formsubmit.co/" + S.contactEmail;
+    // Without JavaScript the browser falls back to a plain mailto: form submit.
+    form.action = "mailto:" + S.contactEmail;
     var status = $("#form-status");
-    var btn = $('button[type="submit"]', form);
-    var next = $('input[name="_next"]', form);
-    if (next) next.value = new URL("thanks.html", location.href).href;
 
-    langListeners.push(function () { status.className = "form-status"; status.textContent = ""; });
+    langListeners.push(function () { status.className = "form-status"; status.innerHTML = ""; });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      if ($('input[name="_honey"]', form).value) return; // bot
 
-      var data = {};
-      new FormData(form).forEach(function (v, k) { data[k] = v; });
-      data.language = lang === "es" ? "Español" : "English";
-      data._subject = t("form.subject", { name: data.name || t("form.someone"), biz: S.businessName });
+      var val = function (name) { var el = form.elements[name]; return el ? String(el.value).trim() : ""; };
+      var topicSel = form.elements.topic;
+      var topic = topicSel ? topicSel.options[topicSel.selectedIndex].text : "";
+      var waOk = form.elements.contact_by_whatsapp && form.elements.contact_by_whatsapp.checked;
 
-      btn.disabled = true;
-      var label = btn.innerHTML;
-      btn.textContent = t("form.sending");
-      status.className = "form-status";
+      var subject = t("mail.subject", { topic: topic, name: val("name") });
+      var lines = [
+        val("message").replace(/\r?\n/g, "\r\n"),
+        "",
+        "——————————",
+        t("mail.name") + val("name"),
+        t("mail.email") + val("email")
+      ];
+      if (val("phone")) lines.push(t("mail.phone") + val("phone"));
+      lines.push(t("mail.topic") + topic);
+      if (waOk) lines.push(t("mail.waOk"));
 
-      fetch("https://formsubmit.co/ajax/" + S.contactEmail, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data)
-      })
-        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
-        .then(function (res) {
-          if (res.ok && String(res.body.success) === "true") {
-            status.className = "form-status ok";
-            status.textContent = t("form.ok");
-            form.reset();
-          } else {
-            throw new Error(res.body && res.body.message);
-          }
-        })
-        .catch(function () {
-          status.className = "form-status err";
-          status.innerHTML = t("form.err", {
-            wa: waLink(t("form.waFallback", { msg: data.message || "" })),
-            email: S.contactEmail
-          });
-        })
-        .then(function () {
-          btn.disabled = false;
-          btn.innerHTML = label;
-        });
+      var href = "mailto:" + S.contactEmail +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\r\n"));
+
+      window.location.href = href;
+
+      status.className = "form-status ok";
+      status.innerHTML = t("mail.opened", {
+        mailto: href,
+        email: S.contactEmail,
+        wa: waLink(t("form.waFallback", { msg: val("message") }))
+      });
     });
   }
 

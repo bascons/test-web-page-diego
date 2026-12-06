@@ -501,7 +501,6 @@ section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 .field textarea { min-height: 150px; resize: vertical; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--red); background: var(--white); outline: none; }
 .field .hint { font-size: .82rem; color: var(--brown-soft); margin-top: .3rem; }
-.honeypot { position: absolute !important; left: -5000px !important; }
 
 .form-status { margin-top: 1rem; font-weight: 700; display: none; border-radius: 12px; padding: .9rem 1.1rem; }
 .form-status.ok { display: block; background: rgba(0,122,51,.1); color: var(--green); }

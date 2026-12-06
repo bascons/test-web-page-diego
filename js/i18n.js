@@ -117,7 +117,7 @@ window.I18N = {
     "contact.h1": "Nos encantaría saber de ti",
     "contact.p": "Preguntas, catering, pedidos grandes para fiestas o comentarios — envíanos un mensaje o chatea con nosotros por WhatsApp.",
     "form.h2": "Envíanos un mensaje",
-    "form.p": "Llena el formulario y te responderemos por correo o teléfono, normalmente el mismo día.",
+    "form.p": "Llena el formulario y al presionar el botón se abrirá tu aplicación de correo con todo ya escrito.",
     "form.name": "Nombre completo <span class=\"req\">*</span>",
     "form.phone": "Teléfono",
     "form.email": "Correo electrónico <span class=\"req\">*</span>",
@@ -130,7 +130,8 @@ window.I18N = {
     "form.message": "Mensaje <span class=\"req\">*</span>",
     "form.message.ph": "Cuéntanos qué necesitas…",
     "form.waok": "Pueden responderme por WhatsApp",
-    "form.send": "Enviar mensaje ✉️",
+    "form.send": "Enviar por correo ✉️",
+    "form.hint": "Se abrirá tu aplicación de correo (Gmail, Outlook, Mail…) con tu mensaje listo para enviar.",
     "wa.h3": "¿Prefieres chatear?",
     "wa.p": "Pregúntanos lo que quieras por WhatsApp — es la forma más rápida de contactarnos.",
     "wa.btn": "Chatear por WhatsApp",
@@ -139,13 +140,7 @@ window.I18N = {
     "info.li2": "<strong>Pago:</strong> Zelle al <span data-zelle>312-358-3889</span>.",
     "info.li3": "<strong>Recogida y envío local</strong> — los detalles se confirman por WhatsApp.",
     "info.li4": "<strong>Catering</strong> para cumpleaños, oficinas y eventos.",
-    "info.btn": "Empezar un pedido",
-
-    /* ---- thanks ---- */
-    "thanks.title": "¡Gracias! — Salteñas Bolivianas",
-    "thanks.p": "Tu mensaje fue enviado. Te responderemos pronto.",
-    "thanks.b1": "Volver al menú",
-    "thanks.b2": "Empezar un pedido"
+    "info.btn": "Empezar un pedido"
   },
 
   ui: {
@@ -184,12 +179,14 @@ window.I18N = {
       "msg.name": "🙋 Name: ",
       "msg.notes": "📝 Notes: ",
       "msg.zelle": "I'll pay with Zelle to {phone}.",
-      "form.sending": "Sending…",
-      "form.subject": "🥟 New message from {name} — {biz}",
-      "form.someone": "a customer",
-      "form.ok": "¡Gracias! Your message was sent. We'll get back to you soon.",
-      "form.err": "Sorry, the message could not be sent right now. Please <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">message us on WhatsApp</a> or email <a href=\"mailto:{email}\">{email}</a>.",
-      "form.waFallback": "Hola! I tried to send a message from your website: {msg}"
+      "mail.subject": "🥟 {topic} — {name}",
+      "mail.name": "Name: ",
+      "mail.email": "Email: ",
+      "mail.phone": "Phone: ",
+      "mail.topic": "Topic: ",
+      "mail.waOk": "✅ OK to reply on WhatsApp",
+      "mail.opened": "✉️ Your email app should now be open with your message ready — just press <strong>Send</strong>. Nothing opened? <a href=\"{mailto}\">Try again</a>, email us at <a href=\"mailto:{email}\">{email}</a>, or <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">message us on WhatsApp</a>.",
+      "form.waFallback": "Hola! I have a question: {msg}"
     },
     es: {
       "lang.group": "Idioma",
@@ -226,12 +223,14 @@ window.I18N = {
       "msg.name": "🙋 Nombre: ",
       "msg.notes": "📝 Notas: ",
       "msg.zelle": "Pagaré con Zelle al {phone}.",
-      "form.sending": "Enviando…",
-      "form.subject": "🥟 Nuevo mensaje de {name} — {biz}",
-      "form.someone": "un cliente",
-      "form.ok": "¡Gracias! Tu mensaje fue enviado. Te responderemos pronto.",
-      "form.err": "Lo sentimos, no se pudo enviar el mensaje. Por favor <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">escríbenos por WhatsApp</a> o al correo <a href=\"mailto:{email}\">{email}</a>.",
-      "form.waFallback": "¡Hola! Intenté enviar un mensaje desde su sitio web: {msg}"
+      "mail.subject": "🥟 {topic} — {name}",
+      "mail.name": "Nombre: ",
+      "mail.email": "Correo: ",
+      "mail.phone": "Teléfono: ",
+      "mail.topic": "Tema: ",
+      "mail.waOk": "✅ Pueden responderme por WhatsApp",
+      "mail.opened": "✉️ Tu aplicación de correo debería abrirse con tu mensaje listo — solo presiona <strong>Enviar</strong>. ¿No se abrió? <a href=\"{mailto}\">Inténtalo de nuevo</a>, escríbenos a <a href=\"mailto:{email}\">{email}</a> o <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">escríbenos por WhatsApp</a>.",
+      "form.waFallback": "¡Hola! Tengo una pregunta: {msg}"
     }
   }
 };
