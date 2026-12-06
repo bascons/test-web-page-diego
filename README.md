@@ -16,6 +16,17 @@ Edit **`js/config.js`**. Every page reads it, so prices, flavors, the promo bann
 
 > The phone and email also appear as plain-text fallbacks inside the HTML files. If you change them, search & replace `312-358-3889`, `13123583889` and the email in the `.html` files too.
 
+## Languages (English / Spanish)
+
+Visitors switch languages with the 🇺🇸 / 🇧🇴 flag buttons in the header. The choice is remembered on their device. First-time visitors whose browser is in Spanish see Spanish automatically. A link can force a language: `index.html?lang=es`.
+
+- **English text** is written directly in the `.html` files.
+- **Spanish text** for those elements is in **`js/i18n.js`** (`es` section), matched by their `data-i18n="key"` attribute.
+- Text built by JavaScript (order summary, WhatsApp messages, form messages) is in the `ui` section of `js/i18n.js`, in both languages.
+- Flavor descriptions, pack notes and the promo banner are bilingual `{ en, es }` values in `js/config.js`.
+
+When you add a new sentence to a page, give it a `data-i18n="some.key"` attribute and add `"some.key": "Spanish text"` to `js/i18n.js`.
+
 ## Contact form email (one-time activation)
 
 GitHub Pages can't send email by itself, so the form uses the free service [FormSubmit.co](https://formsubmit.co).
