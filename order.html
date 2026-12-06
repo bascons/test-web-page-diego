@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Order &amp; Pay with Zelle — Salteñas Bolivianas</title>
+  <meta name="description" content="Build your salteña order, send it on WhatsApp and pay easily with Zelle to 312-358-3889.">
+  <meta name="theme-color" content="#c8102e">
+  <link rel="icon" href="assets/saltena.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="flag-stripe" aria-hidden="true"></div>
+  <div class="promo-bar" data-promo>🎉 Weekend special: order a Docena before Friday and get 1 salteña FREE!</div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="index.html">
+        <img src="assets/saltena.svg" alt="" width="46" height="35">
+        <span>Salteñas Bolivianas<small>Hechas en casa</small></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">🥟 Menu &amp; Offers</a></li>
+        <li><a href="order.html" aria-current="page">🛒 How to Order</a></li>
+        <li><a href="contact.html">💬 Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Ordering is easy</span>
+        <h1>How to order &amp; pay</h1>
+        <p>Build your order below, send it to us on WhatsApp, and pay with Zelle. That's it — ¡listo!</p>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section style="padding-top:3rem">
+      <div class="container">
+        <ol class="steps">
+          <li class="card">
+            <h3>Build your order</h3>
+            <p>Choose how many salteñas of each flavor you want. Pack discounts are applied automatically.</p>
+          </li>
+          <li class="card">
+            <h3>Send it on WhatsApp</h3>
+            <p>Tap “Send order” — your order arrives in our WhatsApp, ready to confirm the date and time.</p>
+          </li>
+          <li class="card">
+            <h3>Pay with Zelle</h3>
+            <p>Once we confirm, send the total with Zelle to <strong data-zelle>312-358-3889</strong>.</p>
+          </li>
+          <li class="card">
+            <h3>Pick up &amp; enjoy</h3>
+            <p>Grab your warm salteñas (or get them delivered nearby). ¡Buen provecho!</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- BUILDER -->
+    <section id="builder" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Paso 1 &amp; 2</span>
+          <h2>Build your order</h2>
+          <p>Mix any flavors. The best pack price is calculated for you.</p>
+        </div>
+
+        <div class="order-layout" id="order-builder">
+          <div class="card">
+            <div id="qty-rows"><!-- filled by js --></div>
+            <div class="quick-add" id="quick-add" aria-label="Quick add packs"></div>
+
+            <hr style="border:0;border-top:1px solid var(--cream-2);margin:1.5rem 0">
+
+            <fieldset class="fieldset">
+              <legend>Pickup or delivery?</legend>
+              <div class="radio-pill">
+                <label><input type="radio" name="fulfillment" value="pickup" checked> <span>🏠 Pickup (free)</span></label>
+                <label><input type="radio" name="fulfillment" value="delivery"> <span>🚗 Local delivery (<span id="delivery-fee">+$5</span>)</span></label>
+              </div>
+            </fieldset>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="o-name">Your name</label>
+                <input id="o-name" type="text" autocomplete="name" placeholder="María Quispe">
+              </div>
+              <div class="field">
+                <label for="o-date">Preferred date</label>
+                <input id="o-date" type="date">
+              </div>
+              <div class="field full" id="address-wrap" hidden>
+                <label for="o-address">Delivery address</label>
+                <input id="o-address" type="text" autocomplete="street-address" placeholder="Street, city, ZIP">
+              </div>
+              <div class="field full">
+                <label for="o-notes">Notes (optional)</label>
+                <input id="o-notes" type="text" placeholder="e.g. extra spicy, frozen/unbaked, pickup after 5pm">
+              </div>
+            </div>
+          </div>
+
+          <aside class="card summary" aria-live="polite">
+            <h3>Your order <small id="sum-count" style="font-family:var(--font-body);font-size:.9rem;color:var(--brown-soft)">0 salteñas</small></h3>
+            <ul class="summary-lines" id="sum-lines"></ul>
+            <p class="notice" id="sum-hint" hidden></p>
+            <div class="summary-total"><span>Total</span><span id="sum-total">$0</span></div>
+            <a id="send-order" class="btn btn-whatsapp btn-block" href="#" target="_blank" rel="noopener" data-wa-icon>
+              Send order on WhatsApp
+            </a>
+            <p style="font-size:.85rem;color:var(--brown-soft);margin:.8rem 0 0;text-align:center">
+              Opens WhatsApp with your order already written. We'll reply to confirm.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZELLE -->
+    <section id="pay">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Paso 3</span>
+          <h2>Pay with Zelle</h2>
+          <p>Fast, free and straight from your bank app. No cash or card needed.</p>
+        </div>
+
+        <div class="zelle-panel">
+          <div class="zelle-logo" aria-hidden="true">Zelle</div>
+          <div>
+            <h3>Send your payment to:</h3>
+            <div class="zelle-number">
+              <strong data-zelle>312-358-3889</strong>
+              <button type="button" class="btn btn-gold" data-copy="3123583889">📋 Copy number</button>
+            </div>
+            <p style="margin-bottom:.6rem">Your order total: <strong data-total style="font-size:1.3rem">$0</strong></p>
+            <ul>
+              <li>Open your bank app and choose <strong>Send money with Zelle</strong>.</li>
+              <li>Enter the phone number <strong data-zelle>312-358-3889</strong> and the order total.</li>
+              <li>In the memo write <strong>your name + pickup date</strong>.</li>
+              <li>Send us a screenshot on WhatsApp so we can start baking! 🔥</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="notice mt-2">
+          ⚠️ <strong>Please pay only after we confirm your order on WhatsApp.</strong>
+          Zelle payments can't be canceled once sent, so double-check the number <strong data-zelle>312-358-3889</strong> before you hit send.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Preguntas</span>
+          <h2>Ordering FAQ</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>How far in advance should I order?</summary>
+            <p>We bake to order, so please order at least 1 day ahead. For 50+ salteñas, give us 3 days' notice.</p>
+          </details>
+          <details>
+            <summary>Can I mix flavors in a Docena or Fiesta Pack?</summary>
+            <p>Yes! Mix any flavors you like — the pack price applies to the total number of salteñas.</p>
+          </details>
+          <details>
+            <summary>Where do I pick up my order?</summary>
+            <p>We'll send you the pickup address and time on WhatsApp when we confirm your order.</p>
+          </details>
+          <details>
+            <summary>Do you deliver?</summary>
+            <p>Yes, we offer local delivery in nearby areas for a small fee. Choose “Local delivery” in the order builder and add your address.</p>
+          </details>
+          <details>
+            <summary>I don't have Zelle. How else can I pay?</summary>
+            <p>Zelle is our preferred method. If you can't use it, <a href="contact.html">contact us</a> and we'll find a solution.</p>
+          </details>
+          <details>
+            <summary>How do I reheat salteñas?</summary>
+            <p>Oven or air fryer at 350&nbsp;°F for 8–10 minutes. Avoid the microwave — it makes the crust soft.</p>
+          </details>
+        </div>
+        <div class="center mt-2">
+          <a class="btn btn-whatsapp" data-wa="Hola! I have a question about ordering salteñas 🥟" href="https://wa.me/13123583889" data-wa-icon>Still have questions? Ask on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Salteñas Bolivianas</h4>
+        <p>Authentic homemade Bolivian salteñas, baked fresh to order. ¡Buen provecho!</p>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="index.html">Menu &amp; Offers</a></li>
+          <li><a href="order.html">How to Order &amp; Pay</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li>📱 <a data-wa="Hola! I have a question about your salteñas 🥟" href="https://wa.me/13123583889">WhatsApp: <span data-phone>312-358-3889</span></a></li>
+          <li>💜 Zelle: <span data-zelle>312-358-3889</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">© <span data-year>2026</span> Salteñas Bolivianas · Hecho con ❤️ y ají</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
